@@ -1,0 +1,53 @@
+{% extends 'SProvider/design1.html' %}
+{% block title %}Accuracy Analytics | Guardian Admin{% endblock %}
+{% block content %}
+
+<header class="mb-14">
+  <div class="space-y-2">
+    <span class="text-on-surface-variant uppercase tracking-[0.2em] font-semibold text-[10px]">Performance Intelligence</span>
+    <h1 class="font-headline text-4xl lg:text-5xl font-extrabold text-on-surface tracking-tight leading-tight">Model Accuracy — Bar Chart</h1>
+  </div>
+</header>
+
+<section class="bg-surface-container-lowest rounded-3xl p-10 shadow-sm border border-outline-variant/10">
+  <div class="flex justify-between items-center mb-8">
+    <h2 class="font-headline text-xl font-bold text-on-surface">Accuracy Bar Chart</h2>
+    <div class="flex gap-2">
+      <a href="{% url 'likeschart' 'bar' %}" class="{% if like_chart == 'bar' %}bg-primary text-white{% else %}bg-surface-container-low text-on-surface-variant hover:bg-surface-container{% endif %} px-4 py-2 rounded-xl text-xs font-bold transition-all">Bar</a>
+      <a href="{% url 'charts1' 'pie' %}" class="bg-surface-container-low text-on-surface-variant hover:bg-surface-container px-4 py-2 rounded-xl text-xs font-bold transition-all">Pie</a>
+      <a href="{% url 'charts1' 'line' %}" class="bg-surface-container-low text-on-surface-variant hover:bg-surface-container px-4 py-2 rounded-xl text-xs font-bold transition-all">Line</a>
+    </div>
+  </div>
+  <div id="chartContainer" style="min-height:400px;"></div>
+</section>
+
+<script>
+window.onload = function(){
+  var chart = new CanvasJS.Chart("chartContainer",{
+    animationEnabled:true,
+    theme:"light2",
+    backgroundColor:"transparent",
+    axisY:{title:"Accuracy (%)",suffix:"%",gridColor:"#e5e9eb",lineColor:"#e5e9eb",tickColor:"#e5e9eb",labelFontColor:"#595c5e",titleFontColor:"#595c5e"},
+    axisX:{lineColor:"#e5e9eb",tickColor:"#e5e9eb",labelFontColor:"#595c5e"},
+    data:[{
+      type:"column",
+      color:"#4647d3",
+      yValueFormatString:"##0.00\"%\"",
+      indexLabel:"{y}",
+      indexLabelPlacement:"outside",
+      indexLabelFontColor:"#2c2f31",
+      indexLabelFontSize:13,
+      cornerRadius:8,
+      dataPoints:[
+        {% for o in form %}
+        {y:{{o.dcount}},label:"{{o.names}}"},
+        {% endfor %}
+      ]
+    }]
+  });
+  chart.render();
+}
+</script>
+<script src="https://canvasjs.com/assets/script/canvasjs.min.js"></script>
+
+{% endblock %}

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>{% block title %}Guardian Admin{% endblock %}</title>
+{% include '_tailwind.html' %}
+</head>
+<body class="bg-background font-body text-on-background min-h-screen flex">
+
+<!-- Sidebar -->
+<aside class="h-screen w-72 rounded-r-3xl sticky top-0 left-0 bg-surface-container-low flex flex-col py-10 px-6 shrink-0 z-40">
+  <div class="text-xl font-black text-slate-900 mb-8 font-headline">Guardian Admin</div>
+
+  <div class="flex items-center gap-4 mb-10 px-2">
+    <div class="w-12 h-12 rounded-2xl bg-primary-container flex items-center justify-center text-white font-bold text-lg">GA</div>
+    <div>
+      <div class="text-sm font-bold text-on-surface">Guardian Admin</div>
+      <div class="text-[11px] text-on-surface-variant font-medium uppercase tracking-wider">System Curator</div>
+    </div>
+  </div>
+
+  {% with current=request.resolver_match.url_name %}
+  <nav class="flex-1 space-y-1">
+    <a class="{% if current == 'train_model' %}bg-white text-indigo-600 rounded-xl shadow-sm font-bold{% else %}text-slate-500 hover:bg-white/60 transition-colors{% endif %} px-4 py-3 mb-2 flex items-center gap-3 text-[13px]"
+       href="{% url 'train_model' %}">
+      <span class="material-symbols-outlined" {% if current == 'train_model' %}style="font-variation-settings:'FILL' 1"{% endif %}>model_training</span>
+      Model Training
+    </a>
+    <a class="{% if current == 'likeschart' or current == 'charts1' %}bg-white text-indigo-600 rounded-xl shadow-sm font-bold{% else %}text-slate-500 hover:bg-white/60 transition-colors{% endif %} px-4 py-3 mb-2 flex items-center gap-3 text-[13px]"
+       href="{% url 'likeschart' 'bar' %}">
+      <span class="material-symbols-outlined" {% if current == 'likeschart' or current == 'charts1' %}style="font-variation-settings:'FILL' 1"{% endif %}>insights</span>
+      Analytics
+    </a>
+    <a class="{% if current == 'View_Prediction_Of_TweetClassify_Type' %}bg-white text-indigo-600 rounded-xl shadow-sm font-bold{% else %}text-slate-500 hover:bg-white/60 transition-colors{% endif %} px-4 py-3 mb-2 flex items-center gap-3 text-[13px]"
+       href="{% url 'View_Prediction_Of_TweetClassify_Type' %}">
+      <span class="material-symbols-outlined" {% if current == 'View_Prediction_Of_TweetClassify_Type' %}style="font-variation-settings:'FILL' 1"{% endif %}>visibility</span>
+      Predictions
+    </a>
+    <a class="{% if current == 'View_TweetClassify_Type_Ratio' or current == 'charts' %}bg-white text-indigo-600 rounded-xl shadow-sm font-bold{% else %}text-slate-500 hover:bg-white/60 transition-colors{% endif %} px-4 py-3 mb-2 flex items-center gap-3 text-[13px]"
+       href="{% url 'View_TweetClassify_Type_Ratio' %}">
+      <span class="material-symbols-outlined" {% if current == 'View_TweetClassify_Type_Ratio' or current == 'charts' %}style="font-variation-settings:'FILL' 1"{% endif %}>pie_chart</span>
+      Ratios
+    </a>
+    <a class="{% if current == 'View_Remote_Users' %}bg-white text-indigo-600 rounded-xl shadow-sm font-bold{% else %}text-slate-500 hover:bg-white/60 transition-colors{% endif %} px-4 py-3 mb-2 flex items-center gap-3 text-[13px]"
+       href="{% url 'View_Remote_Users' %}">
+      <span class="material-symbols-outlined" {% if current == 'View_Remote_Users' %}style="font-variation-settings:'FILL' 1"{% endif %}>group</span>
+      Users
+    </a>
+    <a class="{% if current == 'Download_Trained_DataSets' %}bg-white text-indigo-600 rounded-xl shadow-sm font-bold{% else %}text-slate-500 hover:bg-white/60 transition-colors{% endif %} px-4 py-3 mb-2 flex items-center gap-3 text-[13px]"
+       href="{% url 'Download_Trained_DataSets' %}">
+      <span class="material-symbols-outlined" {% if current == 'Download_Trained_DataSets' %}style="font-variation-settings:'FILL' 1"{% endif %}>download</span>
+      Download
+    </a>
+  </nav>
+  {% endwith %}
+
+  <div class="mt-auto border-t border-outline-variant/10 pt-6">
+    <a class="text-slate-500 hover:bg-white/60 transition-colors px-4 py-3 mb-2 flex items-center gap-3 text-[13px]" href="{% url 'login' %}">
+      <span class="material-symbols-outlined">logout</span>
+      Logout
+    </a>
+  </div>
+</aside>
+
+<!-- Main Content Canvas -->
+<main class="flex-1 px-8 lg:px-16 py-12 overflow-y-auto">
+  {% block content %}{% endblock %}
+
+  <!-- Footer -->
+  <footer class="mt-20 pt-10 border-t border-slate-200/20 flex flex-col md:flex-row justify-between items-center gap-4">
+    <span class="font-bold text-slate-600 font-headline">Hate Classify</span>
+    <span class="text-xs uppercase tracking-widest text-slate-400">© 2024 Hate Classify. The Digital Curator Project.</span>
+    <div class="flex gap-6">
+      <a class="text-xs uppercase tracking-widest text-slate-400 hover:text-indigo-600 transition-colors" href="#">Documentation</a>
+      <a class="text-xs uppercase tracking-widest text-slate-400 hover:text-indigo-600 transition-colors" href="#">Privacy Policy</a>
+    </div>
+  </footer>
+</main>
+
+</body>
+</html>

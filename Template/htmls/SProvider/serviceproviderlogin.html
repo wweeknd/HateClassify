@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Hate Classify | Service Provider Login</title>
+{% include '_tailwind.html' %}
+</head>
+<body class="bg-background text-on-background font-body min-h-screen flex flex-col">
+
+<header class="bg-background sticky top-0 z-50">
+<nav class="flex justify-between items-center px-8 lg:px-12 py-6 w-full max-w-[1440px] mx-auto">
+  <a href="{% url 'login' %}" class="text-2xl font-bold tracking-tighter text-slate-900 font-headline">Hate Classify</a>
+  <div class="flex items-center gap-4">
+    <span class="text-sm text-on-surface-variant hidden sm:inline">Not a provider?</span>
+    <a href="{% url 'login' %}" class="border-2 border-surface-container-high text-on-surface px-5 py-2 rounded-full font-semibold text-sm hover:bg-surface-container-low transition-all">User Login</a>
+  </div>
+</nav>
+</header>
+
+<main class="flex-grow flex items-center justify-center px-6 py-12">
+<div class="w-full max-w-md relative">
+  <div class="absolute -top-16 -left-16 w-48 h-48 bg-primary/5 rounded-full blur-3xl -z-10"></div>
+  <div class="absolute -bottom-16 -right-16 w-48 h-48 bg-secondary/5 rounded-full blur-3xl -z-10"></div>
+
+  <div class="bg-surface-container-lowest p-8 md:p-12 rounded-[2.5rem] shadow-[0_32px_64px_-16px_rgba(44,47,49,0.08)] border border-outline-variant/10">
+    <div class="text-center mb-8">
+      <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-primary to-primary-container flex items-center justify-center mx-auto mb-6 shadow-lg shadow-primary/20">
+        <span class="material-symbols-outlined text-white text-3xl">admin_panel_settings</span>
+      </div>
+      <h2 class="font-headline text-3xl font-bold text-on-background mb-2">Guardian Login</h2>
+      <p class="text-on-surface-variant">Access the admin dashboard to train models, view analytics, and manage users.</p>
+    </div>
+
+    <form method="POST" class="space-y-6">
+      {% csrf_token %}
+      <div class="space-y-2">
+        <label class="block text-xs font-bold text-on-surface-variant uppercase tracking-widest px-1">Username</label>
+        <input type="text" name="username" placeholder="Admin username" required
+               class="w-full px-6 py-4 rounded-xl bg-surface-container-low border-none focus:ring-2 focus:ring-primary/20 focus:bg-surface-container-lowest transition-all placeholder:text-outline">
+      </div>
+      <div class="space-y-2">
+        <label class="block text-xs font-bold text-on-surface-variant uppercase tracking-widest px-1">Password</label>
+        <input type="password" name="password" placeholder="••••••••" required
+               class="w-full px-6 py-4 rounded-xl bg-surface-container-low border-none focus:ring-2 focus:ring-primary/20 focus:bg-surface-container-lowest transition-all placeholder:text-outline">
+      </div>
+      <button type="submit" name="submit1"
+              class="w-full py-4 rounded-full bg-gradient-to-r from-primary to-primary-container text-white font-bold text-lg shadow-xl shadow-primary/25 hover:shadow-2xl hover:scale-[1.02] active:scale-[0.98] transition-all">
+        Login to Dashboard
+      </button>
+    </form>
+    <div class="mt-6 text-center">
+      <a class="text-sm font-medium text-primary hover:underline" href="{% url 'login' %}">← Back to User Login</a>
+    </div>
+  </div>
+</div>
+</main>
+
+<footer class="bg-background w-full py-8 px-8 border-t border-slate-200/20">
+<div class="text-center text-xs uppercase tracking-widest text-slate-400">© 2024 Hate Classify. The Digital Curator Project.</div>
+</footer>
+</body>
+</html>

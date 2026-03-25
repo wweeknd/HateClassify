@@ -1,0 +1,68 @@
+{% extends 'SProvider/design1.html' %}
+{% block title %}Ratios | Guardian Admin{% endblock %}
+{% block content %}
+
+<header class="mb-14">
+  <div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
+    <div class="space-y-2">
+      <span class="text-on-surface-variant uppercase tracking-[0.2em] font-semibold text-[10px]">Classification Metrics</span>
+      <h1 class="font-headline text-4xl lg:text-5xl font-extrabold text-on-surface tracking-tight leading-tight">Classification Mix</h1>
+    </div>
+    <a href="{% url 'charts' 'pie' %}" class="bg-gradient-to-br from-primary to-primary-container text-on-primary font-bold px-8 py-3 rounded-full shadow-lg shadow-primary/20 hover:scale-105 active:scale-95 transition-all flex items-center gap-2 text-sm">
+      <span class="material-symbols-outlined text-lg">pie_chart</span>
+      View Charts
+    </a>
+  </div>
+</header>
+
+<section class="bg-surface-container-lowest rounded-3xl overflow-hidden shadow-sm border border-outline-variant/10">
+  <div class="px-8 py-6 border-b border-surface-container">
+    <h2 class="font-headline text-xl font-bold text-on-surface">Classification Distribution</h2>
+  </div>
+
+  <table class="w-full text-left border-collapse">
+    <thead>
+      <tr class="bg-surface-container-low/50">
+        <th class="px-8 py-5 text-on-surface-variant uppercase tracking-wider text-[11px] font-bold">#</th>
+        <th class="px-6 py-5 text-on-surface-variant uppercase tracking-wider text-[11px] font-bold">Classification Type</th>
+        <th class="px-6 py-5 text-on-surface-variant uppercase tracking-wider text-[11px] font-bold">Ratio (%)</th>
+        <th class="px-8 py-5 text-on-surface-variant uppercase tracking-wider text-[11px] font-bold">Visual</th>
+      </tr>
+    </thead>
+    <tbody class="divide-y divide-surface-container">
+      {% for object in objs %}
+      <tr class="hover:bg-surface-container-low/40 transition-colors">
+        <td class="px-8 py-6 text-on-surface-variant">{{ forloop.counter }}</td>
+        <td class="px-6 py-6">
+          {% if object.names == 'Hate Speech' %}
+          <span class="bg-error-container text-on-error px-3 py-1 rounded-lg text-[11px] font-black uppercase tracking-wider">{{ object.names }}</span>
+          {% elif object.names == 'Offensive Speech' %}
+          <span class="bg-tertiary-container text-on-tertiary-container px-3 py-1 rounded-lg text-[11px] font-black uppercase tracking-wider">{{ object.names }}</span>
+          {% else %}
+          <span class="bg-secondary-container text-on-secondary-container px-3 py-1 rounded-lg text-[11px] font-black uppercase tracking-wider">{{ object.names }}</span>
+          {% endif %}
+        </td>
+        <td class="px-6 py-6">
+          <span class="font-headline font-bold text-xl text-on-surface">{{ object.ratio }}</span><span class="text-xs text-on-surface-variant ml-1">%</span>
+        </td>
+        <td class="px-8 py-6">
+          <div class="w-40 bg-surface-container h-2.5 rounded-full overflow-hidden">
+            <div class="h-full rounded-full transition-all duration-1000
+              {% if object.names == 'Hate Speech' %}bg-error{% elif object.names == 'Offensive Speech' %}bg-tertiary{% else %}bg-secondary{% endif %}"
+              style="width:{{ object.ratio }}%"></div>
+          </div>
+        </td>
+      </tr>
+      {% empty %}
+      <tr>
+        <td colspan="4" class="px-8 py-16 text-center text-on-surface-variant">
+          <span class="material-symbols-outlined text-5xl text-surface-container-high mb-4 block">pie_chart</span>
+          No ratio data available. Make some predictions first.
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+
+{% endblock %}

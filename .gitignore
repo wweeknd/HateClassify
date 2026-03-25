@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Virtual Environment
+venv/
+env/
+.venv/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Environment variables
+.env
+
+# Saved ML models (too large for GitHub, regenerate via Train Model)
+saved_models/*.pkl
+
+# OS files
+Thumbs.db
+.DS_Store
+
+# Django
+*.log
+db.sqlite3
+
+# Byte-compiled
+*.pyc

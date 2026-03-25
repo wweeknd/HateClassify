@@ -1,0 +1,51 @@
+{% extends 'SProvider/design1.html' %}
+{% block title %}Ratio Charts | Guardian Admin{% endblock %}
+{% block content %}
+
+<header class="mb-14">
+  <div class="space-y-2">
+    <span class="text-on-surface-variant uppercase tracking-[0.2em] font-semibold text-[10px]">Classification Metrics</span>
+    <h1 class="font-headline text-4xl lg:text-5xl font-extrabold text-on-surface tracking-tight leading-tight">Classification Ratio — {{ chart_type|title }} Chart</h1>
+  </div>
+</header>
+
+<section class="bg-surface-container-lowest rounded-3xl p-10 shadow-sm border border-outline-variant/10">
+  <div class="flex justify-between items-center mb-8">
+    <h2 class="font-headline text-xl font-bold text-on-surface">Ratio Visualization</h2>
+    <div class="flex gap-2">
+      <a href="{% url 'charts' 'pie' %}" class="{% if chart_type == 'pie' %}bg-primary text-white{% else %}bg-surface-container-low text-on-surface-variant hover:bg-surface-container{% endif %} px-4 py-2 rounded-xl text-xs font-bold transition-all">Pie</a>
+      <a href="{% url 'charts' 'line' %}" class="{% if chart_type == 'line' %}bg-primary text-white{% else %}bg-surface-container-low text-on-surface-variant hover:bg-surface-container{% endif %} px-4 py-2 rounded-xl text-xs font-bold transition-all">Line</a>
+      <a href="{% url 'charts' 'spline' %}" class="{% if chart_type == 'spline' %}bg-primary text-white{% else %}bg-surface-container-low text-on-surface-variant hover:bg-surface-container{% endif %} px-4 py-2 rounded-xl text-xs font-bold transition-all">Spline</a>
+    </div>
+  </div>
+  <div id="chartContainer" style="min-height:400px;"></div>
+</section>
+
+<script>
+window.onload = function(){
+  var chart = new CanvasJS.Chart("chartContainer",{
+    animationEnabled:true,
+    theme:"light2",
+    backgroundColor:"transparent",
+    data:[{
+      {% if chart_type == "line" %}type:"line",lineColor:"#4647d3",markerColor:"#4647d3",
+      {% elif chart_type == "pie" %}type:"pie",
+      {% elif chart_type == "spline" %}type:"spline",lineColor:"#4647d3",markerColor:"#4647d3",
+      {% endif %}
+      startAngle:240,
+      yValueFormatString:"##0.00\"%\"",
+      indexLabel:"{label} {y}",
+      indexLabelFontColor:"#2c2f31",
+      dataPoints:[
+        {% for o in form %}
+        {y:{{o.dcount}},label:"{{o.names}}"},
+        {% endfor %}
+      ]
+    }]
+  });
+  chart.render();
+}
+</script>
+<script src="https://canvasjs.com/assets/script/canvasjs.min.js"></script>
+
+{% endblock %}

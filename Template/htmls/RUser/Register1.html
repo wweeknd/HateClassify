@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Hate Classify | Create Account</title>
+{% include '_tailwind.html' %}
+</head>
+<body class="bg-background text-on-background font-body min-h-screen flex flex-col">
+
+<!-- Navbar -->
+<header class="bg-background sticky top-0 z-50">
+<nav class="flex justify-between items-center px-8 lg:px-12 py-6 w-full max-w-[1440px] mx-auto">
+  <a href="{% url 'login' %}" class="text-2xl font-bold tracking-tighter text-slate-900 font-headline">Hate Classify</a>
+  <div class="flex items-center gap-4">
+    <span class="text-sm text-on-surface-variant hidden sm:inline">Already have an account?</span>
+    <a href="{% url 'login' %}" class="border-2 border-surface-container-high text-on-surface px-5 py-2 rounded-full font-semibold text-sm hover:bg-surface-container-low transition-all">Log In</a>
+  </div>
+</nav>
+</header>
+
+<main class="flex-grow flex items-center justify-center px-6 py-12">
+<div class="w-full max-w-xl">
+  <div class="absolute -top-12 -right-12 w-64 h-64 bg-primary/5 rounded-full blur-3xl -z-10"></div>
+  <div class="bg-surface-container-lowest p-8 md:p-12 rounded-[2.5rem] shadow-[0_32px_64px_-16px_rgba(44,47,49,0.08)] border border-outline-variant/10">
+    <h2 class="font-headline text-3xl font-bold text-on-background mb-2">Create your account</h2>
+    <p class="text-on-surface-variant mb-8">Join our community to help moderate and classify content for a safer web.</p>
+
+    <form method="POST" class="space-y-5">
+      {% csrf_token %}
+      <div class="space-y-2">
+        <label class="block text-xs font-bold text-on-surface-variant uppercase tracking-widest px-1">Username</label>
+        <input type="text" name="username" placeholder="johndoe" required
+               class="w-full px-6 py-4 rounded-xl bg-surface-container-low border-none focus:ring-2 focus:ring-primary/20 focus:bg-surface-container-lowest transition-all placeholder:text-outline">
+      </div>
+      <div class="space-y-2">
+        <label class="block text-xs font-bold text-on-surface-variant uppercase tracking-widest px-1">Email Address</label>
+        <input type="email" name="email" placeholder="you@example.com" required
+               class="w-full px-6 py-4 rounded-xl bg-surface-container-low border-none focus:ring-2 focus:ring-primary/20 focus:bg-surface-container-lowest transition-all placeholder:text-outline">
+      </div>
+      <div class="grid grid-cols-2 gap-4">
+        <div class="space-y-2">
+          <label class="block text-xs font-bold text-on-surface-variant uppercase tracking-widest px-1">Password</label>
+          <input type="password" name="password" placeholder="••••••••" required
+                 class="w-full px-6 py-4 rounded-xl bg-surface-container-low border-none focus:ring-2 focus:ring-primary/20 focus:bg-surface-container-lowest transition-all placeholder:text-outline">
+        </div>
+        <div class="space-y-2">
+          <label class="block text-xs font-bold text-on-surface-variant uppercase tracking-widest px-1">Phone</label>
+          <input type="number" name="phoneno" placeholder="+1 555 0000" required
+                 class="w-full px-6 py-4 rounded-xl bg-surface-container-low border-none focus:ring-2 focus:ring-primary/20 focus:bg-surface-container-lowest transition-all placeholder:text-outline">
+        </div>
+      </div>
+      <div class="grid grid-cols-2 gap-4">
+        <div class="space-y-2">
+          <label class="block text-xs font-bold text-on-surface-variant uppercase tracking-widest px-1">Country</label>
+          <input type="text" name="country" placeholder="Country" required
+                 class="w-full px-6 py-4 rounded-xl bg-surface-container-low border-none focus:ring-2 focus:ring-primary/20 focus:bg-surface-container-lowest transition-all placeholder:text-outline">
+        </div>
+        <div class="space-y-2">
+          <label class="block text-xs font-bold text-on-surface-variant uppercase tracking-widest px-1">State</label>
+          <input type="text" name="state" placeholder="State" required
+                 class="w-full px-6 py-4 rounded-xl bg-surface-container-low border-none focus:ring-2 focus:ring-primary/20 focus:bg-surface-container-lowest transition-all placeholder:text-outline">
+        </div>
+      </div>
+      <div class="space-y-2">
+        <label class="block text-xs font-bold text-on-surface-variant uppercase tracking-widest px-1">City</label>
+        <input type="text" name="city" placeholder="San Francisco" required
+               class="w-full px-6 py-4 rounded-xl bg-surface-container-low border-none focus:ring-2 focus:ring-primary/20 focus:bg-surface-container-lowest transition-all placeholder:text-outline">
+      </div>
+      <button type="submit" name="submit"
+              class="w-full py-4 rounded-full bg-gradient-to-r from-primary to-primary-container text-white font-bold text-lg shadow-xl shadow-primary/25 hover:shadow-2xl hover:scale-[1.02] active:scale-[0.98] transition-all mt-4">
+        Create Account
+      </button>
+    </form>
+    <p class="mt-6 text-center text-sm text-on-surface-variant">By joining, you help make the internet a better place.</p>
+  </div>
+</div>
+</main>
+
+<footer class="bg-background w-full py-8 px-8 border-t border-slate-200/20">
+<div class="text-center text-xs uppercase tracking-widest text-slate-400">© 2024 Hate Classify. The Digital Curator Project.</div>
+</footer>
+</body>
+</html>

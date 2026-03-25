@@ -1,0 +1,32 @@
+{% extends 'SProvider/design1.html' %}
+{% block title %}Download | Guardian Admin{% endblock %}
+{% block content %}
+
+<header class="mb-14">
+  <div class="space-y-2">
+    <span class="text-on-surface-variant uppercase tracking-[0.2em] font-semibold text-[10px]">Data Export</span>
+    <h1 class="font-headline text-4xl lg:text-5xl font-extrabold text-on-surface tracking-tight leading-tight">Download Predicted Datasets</h1>
+  </div>
+</header>
+
+<section class="max-w-xl mx-auto">
+  <div class="bg-surface-container-lowest rounded-[2rem] p-12 shadow-sm border border-outline-variant/10 text-center">
+    <div class="w-20 h-20 rounded-2xl bg-primary/10 flex items-center justify-center mx-auto mb-8">
+      <span class="material-symbols-outlined text-primary text-4xl">download</span>
+    </div>
+    <h3 class="font-headline text-2xl font-bold text-on-surface mb-4">Tweet Classification Data</h3>
+    <p class="text-on-surface-variant mb-8 leading-relaxed">
+      Export all predictions including tweet messages and their classified types (Hate Speech, Offensive, Non-Offensive) in Excel format for further analysis.
+    </p>
+    <a href="{% url 'Download_Trained_DataSets' %}"
+       class="inline-flex items-center gap-3 bg-gradient-to-br from-primary to-primary-container text-on-primary font-bold px-10 py-4 rounded-full shadow-lg shadow-primary/20 hover:scale-105 active:scale-95 transition-all">
+      <span class="material-symbols-outlined">download</span>
+      Download Excel File
+    </a>
+    <div class="mt-8 pt-6 border-t border-surface-container">
+      <p class="text-xs text-on-surface-variant uppercase tracking-widest">File format: .xls (Microsoft Excel)</p>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

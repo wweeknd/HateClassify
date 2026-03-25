@@ -1,0 +1,64 @@
+{% extends 'SProvider/design1.html' %}
+{% block title %}Predictions | Guardian Admin{% endblock %}
+{% block content %}
+
+<header class="mb-14">
+  <div class="space-y-2">
+    <span class="text-on-surface-variant uppercase tracking-[0.2em] font-semibold text-[10px]">Content Intelligence</span>
+    <h1 class="font-headline text-4xl lg:text-5xl font-extrabold text-on-surface tracking-tight leading-tight">Live Prediction Stream</h1>
+  </div>
+</header>
+
+<section class="bg-surface-container-lowest rounded-3xl overflow-hidden shadow-sm border border-outline-variant/10">
+  <div class="flex justify-between items-center px-8 py-6 border-b border-surface-container">
+    <div class="flex items-center gap-4">
+      <h2 class="font-headline text-xl font-bold text-on-surface">Latest Predictions</h2>
+      <span class="flex items-center gap-1.5 px-3 py-1 bg-secondary-container/20 text-secondary text-[10px] font-bold rounded-full uppercase">
+        <span class="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse"></span>
+        Real-time
+      </span>
+    </div>
+    <a href="{% url 'Download_Trained_DataSets' %}" class="text-primary font-bold hover:underline flex items-center gap-2 text-sm">
+      <span class="material-symbols-outlined text-lg">download</span>
+      Export CSV
+    </a>
+  </div>
+
+  <table class="w-full text-left border-collapse">
+    <thead>
+      <tr class="bg-surface-container-low/50">
+        <th class="px-8 py-5 text-on-surface-variant uppercase tracking-wider text-[11px] font-bold">#</th>
+        <th class="px-6 py-5 text-on-surface-variant uppercase tracking-wider text-[11px] font-bold">Source Content</th>
+        <th class="px-8 py-5 text-right text-on-surface-variant uppercase tracking-wider text-[11px] font-bold">Result</th>
+      </tr>
+    </thead>
+    <tbody class="divide-y divide-surface-container">
+      {% for object in list_objects %}
+      <tr class="hover:bg-surface-container-low/40 transition-colors group">
+        <td class="px-8 py-5 text-on-surface-variant">{{ forloop.counter }}</td>
+        <td class="px-6 py-5 max-w-lg">
+          <p class="text-on-surface font-medium truncate">{{ object.Tweet_Message }}</p>
+        </td>
+        <td class="px-8 py-5 text-right">
+          {% if object.Prediction == 'Hate Speech' %}
+          <span class="bg-error-container text-on-error px-3 py-1 rounded-lg text-[11px] font-black uppercase tracking-wider">Hate Speech</span>
+          {% elif object.Prediction == 'Offensive Speech' %}
+          <span class="bg-tertiary-container text-on-tertiary-container px-3 py-1 rounded-lg text-[11px] font-black uppercase tracking-wider">Offensive</span>
+          {% else %}
+          <span class="bg-secondary-container text-on-secondary-container px-3 py-1 rounded-lg text-[11px] font-black uppercase tracking-wider">Safe</span>
+          {% endif %}
+        </td>
+      </tr>
+      {% empty %}
+      <tr>
+        <td colspan="3" class="px-8 py-16 text-center text-on-surface-variant">
+          <span class="material-symbols-outlined text-5xl text-surface-container-high mb-4 block">visibility_off</span>
+          No predictions made yet.
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+
+{% endblock %}
