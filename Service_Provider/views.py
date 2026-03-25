@@ -334,6 +334,19 @@ def train_model(request):
 
     joblib.dump(classifier_full, MODEL_PATH)
     joblib.dump(tfidf, TFIDF_PATH)
+    
+    # ============================================================
+    # CACHE RESET: Clear Remote_User's in-memory cache so it loads
+    # the newly trained model on the next prediction request.
+    # ============================================================
+    try:
+        from Remote_User import views as ru_views
+        ru_views._CACHED_MODEL = None
+        ru_views._CACHED_TFIDF = None
+        print("🧹 Remote_User inference cache cleared.")
+    except ImportError:
+        pass
+
     print("✅ Production model saved! Predictions will now be instant.")
 
     # Save processed dataset

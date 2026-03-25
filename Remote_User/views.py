@@ -191,19 +191,35 @@ def _train_and_save_model():
     return classifier, tfidf
 
 
+# ============================================================
+# Cache for high-performance inference
+# ============================================================
+_CACHED_MODEL = None
+_CACHED_TFIDF = None
+
+
 def _load_model():
     """
-    Load pre-trained model from disk. If not found, train and save first.
-    Returns (classifier, tfidf_vectorizer).
+    In-memory model cache. Avoids reloading 265MB from disk on every request.
     """
+    global _CACHED_MODEL, _CACHED_TFIDF
+
+    # Return from cache if already loaded
+    if _CACHED_MODEL is not None and _CACHED_TFIDF is not None:
+        return _CACHED_MODEL, _CACHED_TFIDF
+
+    # Otherwise load from disk
     if os.path.exists(MODEL_PATH) and os.path.exists(TFIDF_PATH):
-        print("⚡ Loading pre-trained model from disk (fast)...")
-        classifier = joblib.load(MODEL_PATH)
-        tfidf = joblib.load(TFIDF_PATH)
-        return classifier, tfidf
+        print("⚡ Warming up inference engine (loading from disk)...")
+        _CACHED_MODEL = joblib.load(MODEL_PATH)
+        _CACHED_TFIDF = joblib.load(TFIDF_PATH)
+        print("🚀 Inference engine ready!")
+        return _CACHED_MODEL, _CACHED_TFIDF
     else:
-        print("🔄 No saved model found. Training from scratch...")
-        return _train_and_save_model()
+        print("🔄 No saved model found. Training from scratch (one-time operation)...")
+        _CACHED_MODEL, _CACHED_TFIDF = _train_and_save_model()
+        return _CACHED_MODEL, _CACHED_TFIDF
+
 
 
 # ============================================================
