@@ -26,6 +26,7 @@ urlpatterns = [
     url(r'^$', remoteuser.login, name="login"),
     url(r'^Register1/$', remoteuser.Register1, name="Register1"),
     url(r'^Predict_TweetClassify_Type/$', remoteuser.Predict_TweetClassify_Type, name="Predict_TweetClassify_Type"),
+    url(r'^ClearRecord/$', remoteuser.ClearRecord, name="ClearRecord"),
     url(r'^ViewYourProfile/$', remoteuser.ViewYourProfile, name="ViewYourProfile"),
     url(r'^Add_DataSet_Details/$', remoteuser.Add_DataSet_Details, name="Add_DataSet_Details"),
     url(r'^serviceproviderlogin/$',serviceprovider.serviceproviderlogin, name="serviceproviderlogin"),

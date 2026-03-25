@@ -18,10 +18,16 @@
         Real-time
       </span>
     </div>
-    <a href="{% url 'Download_Trained_DataSets' %}" class="text-primary font-bold hover:underline flex items-center gap-2 text-sm">
-      <span class="material-symbols-outlined text-lg">download</span>
-      Export CSV
-    </a>
+    <div class="flex items-center gap-6">
+      <a href="{% url 'ClearRecord' %}" class="text-error font-bold hover:underline flex items-center gap-2 text-sm">
+        <span class="material-symbols-outlined text-lg">delete_sweep</span>
+        Clear All
+      </a>
+      <a href="{% url 'Download_Trained_DataSets' %}" class="text-primary font-bold hover:underline flex items-center gap-2 text-sm">
+        <span class="material-symbols-outlined text-lg">download</span>
+        Export CSV
+      </a>
+    </div>
   </div>
 
   <table class="w-full text-left border-collapse">

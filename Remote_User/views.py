@@ -293,5 +293,14 @@ def Predict_TweetClassify_Type(request):
 
         hate_classify_prediction.objects.create(Tweet_Message=Tweet_Message, Prediction=val)
 
-        return render(request, 'RUser/Predict_TweetClassify_Type.html', {'objs': val})
+        return render(request, 'RUser/Predict_TweetClassify_Type.html', {'objs': val, 'tweet_message': Tweet_Message})
     return render(request, 'RUser/Predict_TweetClassify_Type.html')
+
+
+def ClearRecord(request):
+    hate_classify_prediction.objects.all().delete()
+    referer = request.META.get('HTTP_REFERER')
+    if referer:
+        return redirect(referer)
+    return redirect('Predict_TweetClassify_Type')
+
